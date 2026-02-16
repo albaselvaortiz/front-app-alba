@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dcycle — Scope 1, 2 y 3 reales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #E9F3FF;
+      color: #1a2b4a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #c4ddfb;
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge svg { flex-shrink: 0; }
+
+    .header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0f1d35;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+
+    .header h1 span {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #475569;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ── Standards row ── */
+    .standards {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .standard-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e40af;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+      border: 1px solid #dbeafe;
+    }
+
+    .standard-tag svg { flex-shrink: 0; }
+
+    /* ── Cards grid ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 4px 24px rgba(37, 99, 235, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.12);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .card-icon.orange { background: #fff7ed; }
+    .card-icon.blue   { background: #eff6ff; }
+    .card-icon.green  { background: #f0fdf4; }
+    .card-icon.purple { background: #faf5ff; }
+    .card-icon.teal   { background: #f0fdfa; }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f1d35;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #64748b;
+    }
+
+    .card .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .card .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #2563eb;
+      letter-spacing: 0.02em;
+    }
+
+    .card .tag.warm {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .card .tag.cool {
+      background: #f0fdf4;
+      color: #15803d;
+    }
+
+    /* ── Bottom highlight card ── */
+    .highlight {
+      background: linear-gradient(135deg, #1e3a6e 0%, #1e40af 50%, #2563eb 100%);
+      border-radius: 16px;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      color: #fff;
+      border: none;
+      box-shadow: 0 8px 32px rgba(30, 64, 175, 0.25);
+    }
+
+    .highlight .hl-text { flex: 1; }
+
+    .highlight h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .highlight p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #bfdbfe;
+    }
+
+    .highlight .hl-visual {
+      flex-shrink: 0;
+      display: flex;
+      gap: 12px;
+    }
+
+    .scope-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-width: 80px;
+    }
+
+    .scope-pill .number {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .scope-pill .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .cards { grid-template-columns: 1fr; }
+      .highlight { flex-direction: column; text-align: center; }
+      .highlight .hl-visual { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="badge">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1.5L9.85 5.25L14 5.87L11 8.78L11.7 12.9L8 10.97L4.3 12.9L5 8.78L2 5.87L6.15 5.25L8 1.5Z" fill="#2563eb"/>
+        </svg>
+        Huella de carbono industrial
+      </div>
+      <h1>Scope 1 y 2 <span>reales</span> de tu planta, no estimados</h1>
+      <p>
+        Las fuentes directas de una planta industrial no vienen de un solo sitio.
+        Cada una tiene un factor distinto y un tratamiento separado.
+        Dcycle lo estructura todo para que los datos sean verificables desde el primer día.
+      </p>
+
+      <div class="standards">
+        <div class="standard-tag">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.25 7L6.42 8.17L8.75 5.83M13 7A6 6 0 1 1 1 7a6 6 0 0 1 12 0Z" stroke="#1e40af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          GHG Protocol
+        </div>
+        <div class="standard-tag">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.25 7L6.42 8.17L8.75 5.83M13 7A6 6 0 1 1 1 7a6 6 0 0 1 12 0Z" stroke="#1e40af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ISO 14064-1
+        </div>
+        <div class="standard-tag">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.25 7L6.42 8.17L8.75 5.83M13 7A6 6 0 1 1 1 7a6 6 0 0 1 12 0Z" stroke="#1e40af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ESRS E1
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="cards">
+
+      <!-- Card 1: Fuentes Scope 1 -->
+      <div class="card">
+        <div class="card-icon orange">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm-1 14H9v-2h2v2Zm0-4H9V7h2v5Zm4 4h-2v-2h2v2Zm0-4h-2V7h2v5Z" fill="#ea580c"/>
+          </svg>
+        </div>
+        <h3>Fuentes directas clasificadas</h3>
+        <p>Hornos, calderas, combustión móvil, procesos químicos y fugas de refrigerantes, cada fuente con su factor de emisión y tratamiento separado dentro de Scope 1.</p>
+        <div class="tag-row">
+          <span class="tag warm">Hornos</span>
+          <span class="tag warm">Calderas</span>
+          <span class="tag warm">Combustión móvil</span>
+          <span class="tag warm">Refrigerantes</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Dual Reporting -->
+      <div class="card">
+        <div class="card-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 3v6h5l-7 8v-6H6l7-8Z" fill="#2563eb"/>
+          </svg>
+        </div>
+        <h3>Electricidad con dual reporting</h3>
+        <p>Scope 2 calculado simultáneamente con enfoque location-based y market-based. Sin duplicar trabajo, sin errores de consolidación.</p>
+        <div class="tag-row">
+          <span class="tag">Location-based</span>
+          <span class="tag">Market-based</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Limites operativos -->
+      <div class="card">
+        <div class="card-icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 12c0 4.97 3.022 9.222 7.326 11.018.914.38 1.434.38 2.348 0C17.978 21.222 21 16.97 21 12c0-1.388-.236-2.72-.67-3.96" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <h3>Límites operativos documentados</h3>
+        <p>Enfoque de consolidación claro para activos compartidos, política de año base y trazabilidad completa de recalculaciones.</p>
+        <div class="tag-row">
+          <span class="tag cool">Año base</span>
+          <span class="tag cool">Recalculaciones</span>
+          <span class="tag cool">Activos compartidos</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Segregación automática -->
+      <div class="card">
+        <div class="card-icon purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Segregación automática de combustión</h3>
+        <p>Los datos de combustión se clasifican automáticamente por tipo de fuente, sin intervención manual. Menos errores, más trazabilidad.</p>
+        <div class="tag-row">
+          <span class="tag">Automático</span>
+          <span class="tag">Sin errores</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom highlight -->
+    <div class="highlight">
+      <div class="hl-text">
+        <h3>Scope 1, 2 y 3 por planta, línea y familia de producto</h3>
+        <p>Desglosa emisiones a nivel de planta industrial, línea de producción y familia de producto. Una sola estructura de datos para cumplir GHG Protocol, pasar verificación ISO 14064-1 y reportar ESRS E1.</p>
+      </div>
+      <div class="hl-visual">
+        <div class="scope-pill">
+          <span class="number">1</span>
+          <span class="label">Scope</span>
+        </div>
+        <div class="scope-pill">
+          <span class="number">2</span>
+          <span class="label">Scope</span>
+        </div>
+        <div class="scope-pill">
+          <span class="number">3</span>
+          <span class="label">Scope</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
